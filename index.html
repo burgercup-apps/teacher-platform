@@ -1478,9 +1478,13 @@ window.DEMO_CODES=[{"code":"KLS4-44E6-A52A","name":"كريم عادل","course":
 
   function paint() {
     var s = read(); if (!s) return;
-    var n = document.querySelector('.wm-name'), c = document.querySelector('.wm-code');
-    if (n && s.name) n.textContent = s.name;
+    /* اسم البراند في الهيدر بيفضل زي ما هو — اسم الطالب مكانه الشيب الجانبي */
+    var c = document.querySelector('.wm-code');
     if (c && s.code) c.textContent = s.code;
+    var chip = document.querySelector('.site-user');
+    if (chip && s.name) { chip.textContent = s.name; chip.setAttribute('title', s.name); }
+    var cta = document.querySelector('.site-cta');
+    if (cta && s.name) { cta.textContent = s.name; cta.removeAttribute('href'); }
   }
 
   document.addEventListener('submit', function (e) {
