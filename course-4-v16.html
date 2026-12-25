@@ -646,6 +646,36 @@ body.site{--gutter:clamp(16px,3.2vw,48px)}
 .fchip:hover{background:var(--p-surface-2);border-color:var(--s-line)}
 .fchip.on{background:#eef0f3;border-color:#dfe3e8;color:var(--s-ink)}
 
+
+/* ---------------- مقدمة الصفحة: المدرس + كمّل من حيث ما وقفت ---------------- */
+.intro{border-bottom:1px solid var(--s-line);background:#fff}
+.intro-in{display:flex;gap:14px;align-items:flex-start;padding:18px var(--gutter) 14px}
+.intro-av{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid var(--s-line);flex:0 0 auto;background:#f2f3f5}
+.intro-txt{min-width:0}
+.intro-nm{font-size:16px;font-weight:800;color:var(--s-ink);display:block;line-height:1.3}
+.intro-ab{font-size:12.5px;color:var(--s-mut);line-height:1.75;margin-top:4px;max-width:660px}
+.intro-yt{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:11.5px;font-weight:600;color:var(--s-ink-2)}
+.intro-yt svg{color:#c4302b}
+.intro-yt:hover{color:var(--s-ink);text-decoration:underline}
+.resume{display:flex;align-items:center;gap:12px;margin:0 var(--gutter) 16px;padding:11px 13px;border:1px solid var(--s-line);border-radius:6px;background:#fbfbfc;text-decoration:none}
+.resume:hover{background:#f6f7f8;border-color:#d5d9de}
+.resume-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.resume-l{font-size:10.5px;color:var(--s-mut);font-weight:600}
+.resume-t{font-size:13.5px;font-weight:700;color:var(--s-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.resume-a{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px;border-radius:5px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;white-space:nowrap;flex:0 0 auto}
+.resume:hover .resume-a{background:var(--brand-2)}
+.cc-owned{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:#166534;background:#edf7f0;border:1px solid #cfe8d6;border-radius:3px;padding:1px 6px;margin-inline-start:6px}
+
+/* شريط الأدوات الرفيع (تحت المقدمة، ثانوي) */
+.toolbar.slim{gap:8px;padding:9px 0;margin:0 0 14px;border-bottom:1px solid var(--s-line-2)}
+.toolbar.slim .input{height:30px;min-height:30px;font-size:12px;background:#fff;border-color:var(--s-line)}
+.toolbar.slim select.input{height:30px;min-height:30px;max-width:168px}
+.toolbar.slim .tbtn{height:30px;padding:0 10px;font-size:11.5px;background:#fff;color:var(--s-ink);border:1px solid var(--s-line);font-weight:600}
+.toolbar.slim .tbtn:hover{background:#f6f7f8}
+.toolbar.slim .fchip{height:26px;font-size:11px;border-color:var(--s-line);background:#fff}
+.toolbar.slim .fchip.on{background:#eef0f3;border-color:#dfe3e8}
+.toolbar.slim .tcount{font-size:10.5px;padding:2px 7px;background:transparent;border-color:var(--s-line-2)}
+
 /* ---------------- كروت الكورسات ---------------- */
 .tcards{display:grid;direction:rtl;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:14px}
 .tcards > *{min-width:0}
@@ -885,6 +915,16 @@ a.lesson.locked .l-title{color:var(--s-ink-2)}
   .tcards{grid-template-columns:1fr;gap:11px}
   .cc-title{min-height:0}
   .toolbar{padding:7px}
+  .intro-in{padding:15px var(--gutter) 12px;gap:11px}
+  .intro-av{width:48px;height:48px}
+  .intro-nm{font-size:15px}
+  .intro-ab{font-size:12px}
+  .resume{margin:0 var(--gutter) 13px;padding:10px 11px;gap:9px}
+  .resume-t{font-size:12.5px}
+  .resume-a{height:30px;padding:0 10px;font-size:11.5px}
+  .toolbar.slim{padding:8px 0;margin-bottom:12px}
+  .toolbar.slim .search{flex:1 1 100%}
+  .toolbar.slim select.input{max-width:none;flex:1 1 40%}
   .toolbar .search{flex:1 1 100%;min-width:0;width:auto}
   .toolbar select.input{max-width:none;flex:1 1 46%;height:38px;min-height:38px}
   .cstat{font-size:11px;padding:3px 7px}
@@ -1427,7 +1467,7 @@ document.addEventListener('change', function (e) {
 
 </script>
 <script>
-window.DEMO_CODES=[{"code":"KLS4-44E6-A52A","name":"كريم عادل","course":4,"paid":true},{"code":"3PPR-2KWM-B2DX","name":"نور الدين","course":3,"paid":false}];window.DEMO_HOME="course-4.html";
+window.DEMO_CODES=[{"code":"KLS4-44E6-A52A","name":"كريم عادل","course":4,"paid":true},{"code":"L7EW-B7DN-P2WE","name":"نور الدين","course":3,"paid":false}];window.DEMO_HOME="course-4.html";
 
 </script>
 <script>
