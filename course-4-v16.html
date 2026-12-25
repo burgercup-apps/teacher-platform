@@ -1017,6 +1017,45 @@ a.lesson.locked .l-title{color:var(--s-ink-2)}
 /* ---------------- صورة مصغّرة لكل حصة ---------------- */
 .l-thumb{width:58px;height:33px;object-fit:cover;border-radius:3px;flex:0 0 auto;background:#e9edf2;display:block}
 @media (max-width:640px){ .l-thumb{width:46px;height:26px} }
+/* ---------- مسار الدخول: تعريف → صفوف → ترمات → منهج ---------- */
+.intro-hero{max-width:680px;margin:0 auto;text-align:center;padding:40px 20px 34px}
+.intro-av-lg{width:108px;height:108px;border-radius:50%;object-fit:cover;border:2px solid var(--s-line);margin:0 auto 16px;display:block;background:#f2f3f5}
+.intro-name{font-size:25px;font-weight:800;color:var(--s-ink);line-height:1.3}
+.intro-tag{font-size:12.5px;color:var(--s-mut);margin-top:4px}
+.intro-line{font-size:14px;color:var(--s-ink-2);line-height:2;margin-top:14px;max-width:520px;margin-inline:auto}
+.intro-cta{display:inline-flex;align-items:center;gap:6px;margin-top:22px;height:44px;padding:0 22px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:700}
+.intro-cta:hover{background:var(--brand-2)}
+.intro-yt{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;color:var(--s-mut);font-weight:600}
+.intro-yt:hover{color:var(--brand)}
+.backlink{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--s-mut);font-weight:600;margin-bottom:14px}
+.backlink:hover{color:var(--brand)}
+.sec-lead{font-size:13px;color:var(--s-mut);margin:-4px 0 16px}
+.grades-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;direction:rtl}
+.grade-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--s-line);border-radius:14px;padding:18px 20px;min-height:86px}
+.grade-card:hover{border-color:#d5e2de;box-shadow:0 4px 16px rgba(11,90,82,.09);transform:translateY(-1px)}
+.grade-card:active{transform:translateY(0)}
+.gc-name{font-size:17px;font-weight:700;color:var(--s-ink);display:block}
+.gc-sub{font-size:11.5px;color:var(--s-mut);font-weight:500;display:block;margin-top:5px}
+.gc-arrow{width:30px;height:30px;border-radius:50%;border:1px solid var(--s-line);display:flex;align-items:center;justify-content:center;color:var(--s-ink-2);flex:0 0 auto}
+.grade-card:hover .gc-arrow{border-color:var(--brand);color:var(--brand)}
+.terms-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;direction:rtl}
+.term-card{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--s-line);border-radius:14px;padding:22px 20px;min-height:132px}
+a.term-card:hover{border-color:#d5e2de;box-shadow:0 4px 16px rgba(11,90,82,.09)}
+.term-card .tc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.term-card .tc-name{font-size:19px;font-weight:700;color:var(--s-ink)}
+.term-card .tc-meta{font-size:12px;color:var(--s-mut);line-height:1.8}
+.term-card.soon{background:#f7f9f8;border-style:dashed;cursor:default}
+.term-card.soon .tc-name{color:var(--s-mut)}
+.tc-badge{font-size:11px;font-weight:700;border-radius:99px;padding:3px 10px;background:#eef4f2;color:var(--brand);border:1px solid #cfe4df}
+.tc-badge.soon{background:#f0f1f1;color:#8a9391;border-color:#e2e6e5}
+@media (max-width:640px){
+  .intro-hero{padding:28px 16px 24px}
+  .intro-av-lg{width:88px;height:88px}
+  .intro-name{font-size:21px}
+  .intro-line{font-size:13px}
+  .grades-grid{grid-template-columns:1fr}
+  .terms-grid{grid-template-columns:1fr}
+}
 
 </style>
 
@@ -1510,7 +1549,7 @@ window.DEMO_CODES=[{"code":"KLS4-44E6-A52A","name":"كريم عادل","course":
 (function () {
   var KEY = 'tp_demo_session';
   var CODES = window.DEMO_CODES || [];
-  var HOME = window.DEMO_HOME || 'course-4.html';
+  var HOME = window.DEMO_HOME || 'index.html';
 
   function norm(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
@@ -1580,7 +1619,7 @@ window.DEMO_CODES=[{"code":"KLS4-44E6-A52A","name":"كريم عادل","course":
       for (var i = 0; i < CODES.length; i++) if (norm(CODES[i].code) === k) hit = CODES[i];
       if (!hit) { err.textContent = 'الكود غلط أو مش متفعّل'; input.select(); return; }
       save({ code: hit.code, name: hit.name, course: hit.course, paid: !!hit.paid, at: Date.now() });
-      var target = 'course-' + hit.course + '.html';
+      var target = 'index.html';
       if (location.pathname.split('/').pop() === target) { wrap.remove(); paint(); }
       else location.href = target;
     }
